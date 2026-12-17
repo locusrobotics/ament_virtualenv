@@ -159,6 +159,10 @@ COMMAND ${wrap_module_BIN} --module-path ${module_path} --venv-install-dir ${${P
       message(FATAL_ERROR "could not find program 'wrap_package'")
     endif()
 
+    # Lyrical defers Python package installation until ament_package().
+    if(COMMAND _ament_cmake_python_register_extension_hook)
+      _ament_cmake_python_register_extension_hook()
+    endif()
     _ament_cmake_python_register_environment_hook()
     _ament_cmake_python_install_package(${ARGN})
 
